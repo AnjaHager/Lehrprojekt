@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lehrprojekte-Verwaltung | ZHL Universität Bayreuth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Myriad+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #009260;
+            --primary-dark: #007850;
+            --text-dark: #48535A;
+            --text-medium: #7F8990;
+            --bg-light: #EBEBE4;
+            --surface: #ffffff;
+            --border: #d0d0c8;
+            --shadow: rgba(0, 146, 96, 0.1);
+        }
+
+        body {
+            font-family: 'Myriad Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 3px solid var(--primary);
+            padding: 2rem 0;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            margin-top: 0.25rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            background: var(--bg-light);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        main {
+            padding: 3rem 0;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        input[type="text"],
+        input[type="search"],
+        input[type="url"],
+        input[type="file"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.875rem 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Myriad Pro', sans-serif;
+            font-size: 1rem;
+            background: var(--surface);
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+        }
+
+        input[type="file"] {
+            padding: 0.5rem;
+        }
+
+        input[type="text"]:focus,
+        input[type="search"]:focus,
+        input[type="url"]:focus,
+        input[type="file"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--shadow);
+        }
+
+        .material-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-light);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .material-remove {
+            cursor: pointer;
+            color: var(--text-medium);
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        .material-remove:hover {
+            color: var(--primary);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        select {
+            min-width: 180px;
+            cursor: pointer;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Myriad Pro', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 146, 96, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--text-medium);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 2rem;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 30px var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .project-header {
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .project-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .meta-tag {
+            display: inline-block;
+            padding: 0.35rem 0.85rem;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .meta-tag.status {
+            background: rgba(0, 146, 96, 0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .meta-tag.faculty {
+            background: var(--bg-light);
+            border-color: var(--border);
+        }
+
+        .info-section {
+            margin-bottom: 1.25rem;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+
+        .info-content {
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .tag {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 0.75rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--bg-light);
+            margin-top: 1.25rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            flex: 1;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1001;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 2.5rem;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .modal-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--text-medium);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        label span.required {
+            color: var(--primary);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .tags-input-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            min-height: 50px;
+            cursor: text;
+        }
+
+        .tags-input-container:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--shadow);
+        }
+
+        .tag-item {
+            background: var(--primary);
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .tag-remove {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .tag-input {
+            border: none;
+            outline: none;
+            flex: 1;
+            min-width: 120px;
+            padding: 0.35rem;
+            font-family: 'Myriad Pro', sans-serif;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-medium);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .empty-state-text {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-medium);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .stats {
+                width: 100%;
+                justify-content: space-around;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1>Lehrprojekte-Verwaltung</h1>
+                    <div class="subtitle">Zentrum für Hochschullehre • Universität Bayreuth</div>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number" id="totalProjects">0</div>
+                        <div class="stat-label">Projekte</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="totalFaculties">0</div>
+                        <div class="stat-label">Fakultäten</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="controls">
+                <div class="search-box">
+                    <input type="search" id="searchInput" placeholder="Projekte durchsuchen...">
+                </div>
+                <div class="filter-group">
+                    <select id="facultyFilter">
+                        <option value="">Alle Fakultäten</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="">Alle Status</option>
+                        <option value="Laufend">Laufend</option>
+                        <option value="Abgeschlossen">Abgeschlossen</option>
+                        <option value="Geplant">Geplant</option>
+                    </select>
+                    <select id="tagFilter">
+                        <option value="">Alle Tags</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="openModal()">+ Neues Projekt</button>
+            </div>
+
+            <div id="projectsContainer">
+                <div class="loading">Projekte werden geladen...</div>
+            </div>
+        </div>
+    </main>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Neues Lehrprojekt</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="projectForm" onsubmit="saveProject(event)">
+                <input type="hidden" id="projectId">
+                
+                <div class="form-group">
+                    <label for="projectTitle">Projekttitel <span class="required">*</span></label>
+                    <input type="text" id="projectTitle" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lecturer">Lehrende/r <span class="required">*</span></label>
+                        <input type="text" id="lecturer" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lecturerContact">Kontakt Lehrende/r</label>
+                        <input type="text" id="lecturerContact" placeholder="E-Mail oder Telefon">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="zhlContact">Betreuende/r am ZHL <span class="required">*</span></label>
+                        <input type="text" id="zhlContact" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Lehrveranstaltung/Kurs <span class="required">*</span></label>
+                        <input type="text" id="course" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="faculty">Fakultät <span class="required">*</span></label>
+                        <select id="faculty" required>
+                            <option value="">Bitte wählen...</option>
+                            <option value="Biologie, Chemie und Geowissenschaften">Biologie, Chemie und Geowissenschaften</option>
+                            <option value="Ingenieurwissenschaften">Ingenieurwissenschaften</option>
+                            <option value="Kulturwissenschaften">Kulturwissenschaften</option>
+                            <option value="Mathematik, Physik und Informatik">Mathematik, Physik und Informatik</option>
+                            <option value="Rechts- und Wirtschaftswissenschaften">Rechts- und Wirtschaftswissenschaften</option>
+                            <option value="Sprach- und Literaturwissenschaften">Sprach- und Literaturwissenschaften</option>
+                            <option value="Fakultätsübergreifend">Fakultätsübergreifend</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="semester">Semester <span class="required">*</span></label>
+                        <input type="text" id="semester" placeholder="z.B. WS 2024/25" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status <span class="required">*</span></label>
+                    <select id="status" required>
+                        <option value="">Bitte wählen...</option>
+                        <option value="Laufend">Laufend</option>
+                        <option value="Abgeschlossen">Abgeschlossen</option>
+                        <option value="Geplant">Geplant</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Inhalt/Beschreibung <span class="required">*</span></label>
+                    <textarea id="description" required placeholder="Beschreiben Sie den Inhalt des Lehrprojekts..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="learningGoals">Lehr-/Lernziele <span class="required">*</span></label>
+                    <textarea id="learningGoals" required placeholder="Welche Lernziele werden verfolgt?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="experiences">Erfahrungen/Lessons Learned</label>
+                    <textarea id="experiences" placeholder="Was hat gut funktioniert? Was würden Sie anders machen?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="links">Links (URLs durch Komma trennen)</label>
+                    <textarea id="links" placeholder="https://beispiel.de, https://weitere-url.de" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="materials">Materialien/Dokumente hochladen</label>
+                    <input type="file" id="materials" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.gif">
+                    <div id="materialsPreview" style="margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tagsInput">Tags (Enter nach jedem Tag drücken)</label>
+                    <div class="tags-input-container" id="tagsContainer" onclick="document.getElementById('tagsInput').focus()">
+                        <input type="text" id="tagsInput" class="tag-input" placeholder="Tag eingeben und Enter drücken">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Speichern</button>
+                    <button type="button" class="btn btn-outline" onclick="closeModal()" style="flex: 1;">Abbrechen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let projects = [];
+        let editingProjectId = null;
+        let currentTags = [];
+        let currentMaterials = [];
+
+        async function init() {
+            await loadProjects();
+            renderProjects();
+            updateStats();
+            populateFilters();
+            setupEventListeners();
+            setupTagsInput();
+            setupMaterialsInput();
+        }
+
+        async function loadProjects() {
+            try {
+                const keys = await window.storage.list('lehrproject:', true);
+                if (keys && keys.keys) {
+                    const loadPromises = keys.keys.map(async (key) => {
+                        try {
+                            const result = await window.storage.get(key, true);
+                            return result ? JSON.parse(result.value) : null;
+                        } catch (e) {
+                            console.log('Projekt nicht gefunden:', key);
+                            return null;
+                        }
+                    });
+                    const loadedProjects = await Promise.all(loadPromises);
+                    projects = loadedProjects.filter(p => p !== null);
+                }
+            } catch (error) {
+                console.log('Keine bestehenden Projekte gefunden');
+                projects = [];
+            }
+        }
+
+        function renderProjects(filteredProjects = null) {
+            const container = document.getElementById('projectsContainer');
+            const displayProjects = filteredProjects || projects;
+
+            if (displayProjects.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📚</div>
+                        <div class="empty-state-text">Noch keine Lehrprojekte vorhanden</div>
+                        <p>Klicken Sie auf "Neues Projekt", um das erste Projekt anzulegen.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '<div class="projects-grid">' +
+                displayProjects.map(project => `
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3 class="project-title">${escapeHtml(project.title)}</h3>
+                            <div class="project-meta">
+                                <span class="meta-tag status">${escapeHtml(project.status)}</span>
+                                <span class="meta-tag faculty">${escapeHtml(project.faculty)}</span>
+                                <span class="meta-tag">${escapeHtml(project.semester)}</span>
+                            </div>
+                        </div>
+
+                        <div class="info-section">
+                            <span class="info-label">Lehrende/r:</span>
+                            <div class="info-content">${escapeHtml(project.lecturer)}${project.lecturerContact ? ' • ' + escapeHtml(project.lecturerContact) : ''}</div>
+                        </div>
+
+                        <div class="info-section">
+                            <span class="info-label">Betreuung ZHL:</span>
+                            <div class="info-content">${escapeHtml(project.zhlContact)}</div>
+                        </div>
+
+                        <div class="info-section">
+                            <span class="info-label">Lehrveranstaltung:</span>
+                            <div class="info-content">${escapeHtml(project.course)}</div>
+                        </div>
+
+                        <div class="info-section">
+                            <span class="info-label">Inhalt:</span>
+                            <div class="info-content">${escapeHtml(project.description)}</div>
+                        </div>
+
+                        <div class="info-section">
+                            <span class="info-label">Lernziele:</span>
+                            <div class="info-content">${escapeHtml(project.learningGoals)}</div>
+                        </div>
+
+                        ${project.experiences ? `
+                        <div class="info-section">
+                            <span class="info-label">Erfahrungen:</span>
+                            <div class="info-content">${escapeHtml(project.experiences)}</div>
+                        </div>
+                        ` : ''}
+
+                        ${project.links && project.links.length > 0 ? `
+                        <div class="info-section">
+                            <span class="info-label">Links:</span>
+                            <div class="info-content">
+                                ${project.links.map(link => `<a href="${escapeHtml(link)}" target="_blank" style="color: var(--primary); text-decoration: underline;">${escapeHtml(link)}</a>`).join('<br>')}
+                            </div>
+                        </div>
+                        ` : ''}
+
+                        ${project.materials && project.materials.length > 0 ? `
+                        <div class="info-section">
+                            <span class="info-label">Materialien:</span>
+                            <div class="info-content">
+                                ${project.materials.map((mat, idx) => `<a href="${mat.data}" download="${escapeHtml(mat.name)}" style="color: var(--primary); text-decoration: underline; display: block; margin-bottom: 0.25rem;">📎 ${escapeHtml(mat.name)}</a>`).join('')}
+                            </div>
+                        </div>
+                        ` : ''}
+
+                        ${project.tags && project.tags.length > 0 ? `
+                        <div class="info-section">
+                            <div class="tags-container">
+                                ${project.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}
+                            </div>
+                        </div>
+                        ` : ''}
+
+                        <div class="project-actions">
+                            <button class="btn btn-outline btn-small" onclick="editProject('${project.id}')">Bearbeiten</button>
+                            <button class="btn btn-secondary btn-small" onclick="deleteProject('${project.id}')">Löschen</button>
+                        </div>
+                    </div>
+                `).join('') +
+                '</div>';
+        }
+
+        function updateStats() {
+            document.getElementById('totalProjects').textContent = projects.length;
+            const uniqueFaculties = new Set(projects.map(p => p.faculty));
+            document.getElementById('totalFaculties').textContent = uniqueFaculties.size;
+        }
+
+        function populateFilters() {
+            const facultyFilter = document.getElementById('facultyFilter');
+            const tagFilter = document.getElementById('tagFilter');
+
+            const faculties = [...new Set(projects.map(p => p.faculty))].sort();
+            const allTags = [...new Set(projects.flatMap(p => p.tags || []))].sort();
+
+            facultyFilter.innerHTML = '<option value="">Alle Fakultäten</option>' +
+                faculties.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
+
+            tagFilter.innerHTML = '<option value="">Alle Tags</option>' +
+                allTags.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        }
+
+        function setupEventListeners() {
+            document.getElementById('searchInput').addEventListener('input', filterProjects);
+            document.getElementById('facultyFilter').addEventListener('change', filterProjects);
+            document.getElementById('statusFilter').addEventListener('change', filterProjects);
+            document.getElementById('tagFilter').addEventListener('change', filterProjects);
+        }
+
+        function setupTagsInput() {
+            const input = document.getElementById('tagsInput');
+            const container = document.getElementById('tagsContainer');
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && input.value.trim()) {
+                    e.preventDefault();
+                    addTag(input.value.trim());
+                    input.value = '';
+                } else if (e.key === 'Backspace' && !input.value && currentTags.length > 0) {
+                    removeTag(currentTags.length - 1);
+                }
+            });
+        }
+
+        function setupMaterialsInput() {
+            const input = document.getElementById('materials');
+            input.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files);
+                files.forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        currentMaterials.push({
+                            name: file.name,
+                            data: event.target.result,
+                            type: file.type
+                        });
+                        renderMaterialsPreview();
+                    };
+                    reader.readAsDataURL(file);
+                });
+                input.value = '';
+            });
+        }
+
+        function renderMaterialsPreview() {
+            const preview = document.getElementById('materialsPreview');
+            preview.innerHTML = currentMaterials.map((mat, index) => 
+                `<div class="material-item">
+                    📎 ${escapeHtml(mat.name)}
+                    <span class="material-remove" onclick="removeMaterial(${index})">&times;</span>
+                </div>`
+            ).join('');
+        }
+
+        function removeMaterial(index) {
+            currentMaterials.splice(index, 1);
+            renderMaterialsPreview();
+        }
+
+        function addTag(tag) {
+            if (!currentTags.includes(tag)) {
+                currentTags.push(tag);
+                renderTags();
+            }
+        }
+
+        function removeTag(index) {
+            currentTags.splice(index, 1);
+            renderTags();
+        }
+
+        function renderTags() {
+            const container = document.getElementById('tagsContainer');
+            const input = document.getElementById('tagsInput');
+            
+            container.innerHTML = currentTags.map((tag, index) => 
+                `<span class="tag-item">
+                    ${escapeHtml(tag)}
+                    <span class="tag-remove" onclick="removeTag(${index})">&times;</span>
+                </span>`
+            ).join('') + input.outerHTML;
+            
+            setupTagsInput();
+        }
+
+        function filterProjects() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const facultyFilter = document.getElementById('facultyFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            const tagFilter = document.getElementById('tagFilter').value;
+
+            const filtered = projects.filter(project => {
+                const matchesSearch = !searchTerm || 
+                    project.title.toLowerCase().includes(searchTerm) ||
+                    project.lecturer.toLowerCase().includes(searchTerm) ||
+                    project.description.toLowerCase().includes(searchTerm) ||
+                    project.course.toLowerCase().includes(searchTerm) ||
+                    (project.tags && project.tags.some(tag => tag.toLowerCase().includes(searchTerm)));
+
+                const matchesFaculty = !facultyFilter || project.faculty === facultyFilter;
+                const matchesStatus = !statusFilter || project.status === statusFilter;
+                const matchesTag = !tagFilter || (project.tags && project.tags.includes(tagFilter));
+
+                return matchesSearch && matchesFaculty && matchesStatus && matchesTag;
+            });
+
+            renderProjects(filtered);
+        }
+
+        function openModal() {
+            editingProjectId = null;
+            currentTags = [];
+            currentMaterials = [];
+            document.getElementById('modalTitle').textContent = 'Neues Lehrprojekt';
+            document.getElementById('projectForm').reset();
+            renderTags();
+            renderMaterialsPreview();
+            document.getElementById('projectModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('projectModal').classList.remove('active');
+        }
+
+        function editProject(id) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+
+            editingProjectId = id;
+            currentTags = project.tags || [];
+            currentMaterials = project.materials || [];
+            
+            document.getElementById('modalTitle').textContent = 'Projekt bearbeiten';
+            document.getElementById('projectTitle').value = project.title;
+            document.getElementById('lecturer').value = project.lecturer;
+            document.getElementById('lecturerContact').value = project.lecturerContact || '';
+            document.getElementById('zhlContact').value = project.zhlContact;
+            document.getElementById('course').value = project.course;
+            document.getElementById('faculty').value = project.faculty;
+            document.getElementById('semester').value = project.semester;
+            document.getElementById('status').value = project.status;
+            document.getElementById('description').value = project.description;
+            document.getElementById('learningGoals').value = project.learningGoals;
+            document.getElementById('experiences').value = project.experiences || '';
+            document.getElementById('links').value = (project.links || []).join(', ');
+            
+            renderTags();
+            renderMaterialsPreview();
+            document.getElementById('projectModal').classList.add('active');
+        }
+
+        async function saveProject(event) {
+            event.preventDefault();
+
+            const linksText = document.getElementById('links').value;
+
+            const project = {
+                id: editingProjectId || 'lehrproject_' + Date.now(),
+                title: document.getElementById('projectTitle').value,
+                lecturer: document.getElementById('lecturer').value,
+                lecturerContact: document.getElementById('lecturerContact').value,
+                zhlContact: document.getElementById('zhlContact').value,
+                course: document.getElementById('course').value,
+                faculty: document.getElementById('faculty').value,
+                semester: document.getElementById('semester').value,
+                status: document.getElementById('status').value,
+                description: document.getElementById('description').value,
+                learningGoals: document.getElementById('learningGoals').value,
+                experiences: document.getElementById('experiences').value,
+                links: linksText ? linksText.split(',').map(l => l.trim()).filter(l => l) : [],
+                materials: currentMaterials,
+                tags: currentTags,
+                createdAt: editingProjectId ? 
+                    projects.find(p => p.id === editingProjectId).createdAt : 
+                    new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+
+            try {
+                await window.storage.set(project.id, JSON.stringify(project), true);
+
+                if (editingProjectId) {
+                    const index = projects.findIndex(p => p.id === editingProjectId);
+                    projects[index] = project;
+                } else {
+                    projects.push(project);
+                }
+
+                closeModal();
+                renderProjects();
+                updateStats();
+                populateFilters();
+            } catch (error) {
+                alert('Fehler beim Speichern des Projekts. Bitte versuchen Sie es erneut.');
+                console.error('Save error:', error);
+            }
+        }
+
+        async function deleteProject(id) {
+            if (!confirm('Möchten Sie dieses Projekt wirklich löschen?')) return;
+
+            try {
+                await window.storage.delete(id, true);
+                projects = projects.filter(p => p.id !== id);
+                renderProjects();
+                updateStats();
+                populateFilters();
+            } catch (error) {
+                alert('Fehler beim Löschen des Projekts.');
+                console.error('Delete error:', error);
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        document.getElementById('projectModal').addEventListener('click', (e) => {
+            if (e.target.id === 'projectModal') closeModal();
+        });
+
+        init();
+    </script>
+</body>
+</html>
